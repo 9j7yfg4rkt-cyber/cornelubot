@@ -1,0 +1,30 @@
+name: Anniversaires
+
+on:
+  schedule:
+    - cron: '17 7 * * *' # heure UTC : 8h17 à Paris en hiver, 9h17 en été
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Date à simuler (JJ/MM), vide pour aujourd''hui'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  souhaiter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm start
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          DATE_TEST: ${{ inputs.date }}

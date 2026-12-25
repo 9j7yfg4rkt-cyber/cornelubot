@@ -1,7 +1,13 @@
 # cornelubot
 
-Bot Discord (Node.js 22+, discord.js).
+Souhaite les anniversaires sur Discord, à partir d'un Google Sheet partagé par lien
+(colonne A : date JJ/MM, colonne B : pseudo).
 
-1. `npm install`
-2. `cp .env.example .env`, puis y mettre le jeton du bot
-3. `npm start` (ou `npm run dev` pour redémarrer à chaque modification)
+GitHub Actions lance le script chaque matin. Dans Settings > Secrets and variables > Actions,
+définir trois secrets :
+
+- `DISCORD_TOKEN` : jeton du bot
+- `DISCORD_CHANNEL_ID` : identifiant du salon
+- `SHEET_ID` : identifiant du Google Sheet (dans son URL, entre `/d/` et `/edit`)
+
+Pour tester : Actions > Anniversaires > Run workflow, avec une date à simuler.
